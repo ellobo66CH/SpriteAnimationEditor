@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>Sprite Animation Editor</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<h1>Sprite Animation Editor</h1>
+
+<div class="layout">
+
+  <!-- LEFT PANEL -->
+  <div class="panel">
+
+    <label>Sprite-Sheet:
+      <input type="file" id="spriteInput" accept="image/*">
+    </label>
+
+    <div class="row">
+      <div>
+        <label>Reihen:
+          <input type="number" id="rowsInput" min="1" value="4">
+        </label>
+      </div>
+      <div>
+        <label>Spalten:
+          <input type="number" id="colsInput" min="1" value="4">
+        </label>
+      </div>
+    </div>
+
+    <hr>
+
+    <div class="row">
+      <div>
+        <label>Aktuelles Frame:
+          <input type="number" id="frameIndexInput" min="0" value="0">
+        </label>
+      </div>
+      <div style="display:flex;align-items:flex-end;gap:4px;">
+        <button id="prevFrameBtn">◀</button>
+        <button id="nextFrameBtn">▶</button>
+      </div>
+    </div>
+
+    <div class="small" id="frameInfo">Frame 0 / 0</div>
+
+    <label style="margin-top:6px;">
+      <input type="checkbox" id="inheritCropCheckbox">
+      Crop vom vorherigen Frame übernehmen
+    </label>
+
+    <hr>
+
+    <strong>Crop (Rahmen):</strong>
+
+    <div class="row">
+      <div>
+        <label>X:
+          <input type="number" id="cropXInput" value="0">
+        </label>
+      </div>
+      <div>
+        <label>Y:
+          <input type="number" id="cropYInput" value="0">
+        </label>
+      </div>
+    </div>
+
+    <div class="row">
+      <div>
+        <label>Breite:
+          <input type="number" id="cropWInput" value="0">
+        </label>
+      </div>
+      <div>
+        <label>Höhe:
+          <input type="number" id="cropHInput" value="0">
+        </label>
+      </div>
+    </div>
+
+    <hr>
+
+    <strong>Ankerpunkt (unten):</strong>
+
+    <label>Anchor X:
+      <input type="number" id="anchorXInput" value="0">
+    </label>
+
+    <div class="small">Anchor Y ist immer unten am Crop</div>
+
+    <hr>
+
+    <label>Editor Zoom (%):
+      <input type="range" id="editorZoomInput" min="10" max="300" step="5" value="100">
+      <span id="editorZoomLabel">100%</span>
+    </label>
+
+    <label>Preview Zoom (%):
+      <input type="range" id="zoomInput" min="25" max="300" step="5" value="150">
+      <span id="zoomLabel">150%</span>
+    </label>
+
+    <label>Preview Dauer (Sekunden):
+      <input type="range" id="durationInput" min="0.2" max="5" step="0.1" value="1.5">
+      <span id="durationLabel">1.5 s</span>
+    </label>
+
+    <div style="margin-top:8px;">
+      <button id="startPreviewBtn" disabled>Preview Start</button>
+      <button id="stopPreviewBtn" disabled>Preview Stop</button>
+    </div>
+
+    <hr>
+
+    <!-- EXPORT SECTION -->
+    <strong>Export:</strong>
+    <div class="export-section">
+      <button id="exportSheetBtn">Sprite Sheet exportieren (PNG)</button>
+      <button id="exportZipBtn">Einzelbilder exportieren (ZIP)</button>
+    </div>
+
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="panel">
+
+    <div class="small">Editor (Ganzes Sprite-Sheet + Frame + Crop + Anker)</div>
+    <canvas id="editorCanvas" width="640" height="640"></canvas>
+
+    <div style="margin-top:10px;" class="small">
+      Animation Preview (mit allen Crops & Ankern)
+    </div>
+    <canvas id="previewCanvas" width="256" height="256"></canvas>
+
+  </div>
+
+</div>
+
+<!-- JS FILES -->
+<script src="editor.js"></script>
+<script src="preview.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="export.js"></script>
+
+</body>
+</html>
